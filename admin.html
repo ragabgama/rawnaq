@@ -247,6 +247,7 @@ body{background:var(--pg);font-family:'Cairo',system-ui,-apple-system,"Segoe UI"
   <button data-v="orders" class="on"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg><span>الطلبات</span></button>
   <button data-v="products"><svg viewBox="0 0 24 24"><path d="M3 7l9-4 9 4-9 4-9-4z"/><path d="M3 7v10l9 4 9-4V7"/><path d="M12 11v10"/></svg><span>المنتجات</span></button>
   <button data-v="settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg><span>البانر والإعدادات</span></button>
+  <button data-v="reviews"><svg viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg><span>التقييمات</span></button>
 </div>
 </aside><div class="mainc">
 
@@ -398,6 +399,12 @@ body{background:var(--pg);font-family:'Cairo',system-ui,-apple-system,"Segoe UI"
   </form>
 </div>
 
+<!-- ================= التقييمات ================= -->
+<div class="wrap" id="v-reviews" hidden>
+  <div class="pghead"><div><h1>⭐ تقييمات العملاء</h1><small>التقييم مش بيظهر في صفحة المنتج غير لما توافق عليه. راجع الاسم والمحافظة على الطلبات الأول.</small></div></div>
+  <div id="rvList"><div class="empty">لسه مفيش تقييمات.</div></div>
+</div>
+
 <!-- ================= البانر والإعدادات ================= -->
 <div class="wrap" id="v-settings" hidden>
   <div class="box" id="dropSet" hidden><h3>⚙️ إعدادات رونق ستور</h3><small>أسعار الشحن (أسعار تاجر) ورقم الواتساب والبيكسل ثابتين في إعدادات المتجر نفسه. لو عايز تغيّر حاجة منهم قولّي وأنا أغيّرها. المنتجات والأسعار والعروض بتتعدّل من «المنتجات».</small></div>
@@ -479,7 +486,7 @@ body{background:var(--pg);font-family:'Cairo',system-ui,-apple-system,"Segoe UI"
 <script type="module">
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
 import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, onAuthStateChanged, signOut } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
-import { getFirestore, collection, query, orderBy, limit, onSnapshot, doc, getDoc, setDoc, updateDoc, addDoc, writeBatch, serverTimestamp } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
+import { getFirestore, collection, query, orderBy, limit, onSnapshot, doc, getDoc, setDoc, updateDoc, addDoc, deleteDoc, writeBatch, serverTimestamp } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
 
 const S = window.STORE, $ = (i) => document.getElementById(i);
 const app = initializeApp(S.firebase);
@@ -543,6 +550,7 @@ function listen() {
     try { fillSale(); } catch (e) {}
     renderProducts(); fillPF(); rebuild();
   }, () => {}));
+  subs.push(onSnapshot(collection(db, 'reviews'), (snap) => { reviews = snap.docs.map((s) => Object.assign({ id: s.id }, s.data())); renderReviews(); }, () => {}));
   subs.push(onSnapshot(collection(db, 'costs'), (snap) => { costs = {}; snap.docs.forEach((s) => { costs[s.id] = s.data(); }); rebuild(); }, () => {}));
   subs.push(onSnapshot(doc(db, 'settings', 'blocked'), (s) => { blockedH = s.exists() && Array.isArray(s.data().h) ? s.data().h : []; render(); }, () => {}));
   subs.push(onSnapshot(doc(db, 'settings', 'stock'), (s) => { outModels = s.exists() && Array.isArray(s.data().out) ? s.data().out : []; renderStock(); }, () => {}));
@@ -572,8 +580,34 @@ const openO = new Set();
 $('views').onclick = (e) => {
   const b = e.target.closest('button'); if (!b) return;
   [].forEach.call($('views').children, (x) => x.classList.toggle('on', x === b));
-  ['orders', 'products', 'settings'].forEach((v) => { $('v-' + v).hidden = v !== b.dataset.v; });
+  ['orders', 'products', 'settings', 'reviews'].forEach((v) => { $('v-' + v).hidden = v !== b.dataset.v; });
   window.scrollTo(0, 0);
+};
+
+
+/* ================= التقييمات ================= */
+let reviews = [];
+function renderReviews() {
+  const el = $('rvList'); if (!el) return;
+  const pend = reviews.filter((r) => !r.approved).length;
+  const b = $('views').querySelector('[data-v=reviews] span'); if (b) b.textContent = 'التقييمات' + (pend ? ' (' + pend + ')' : '');
+  if (!reviews.length) { el.innerHTML = '<div class="empty">لسه مفيش تقييمات. ابعت للعميل بعد الاستلام لينك المنتج وفي آخره <b dir="ltr">#review</b></div>'; return; }
+  const ts = (r) => (r.createdAt && r.createdAt.seconds) || 0;
+  const list = reviews.slice().sort((x, y) => (x.approved === y.approved ? ts(y) - ts(x) : x.approved ? 1 : -1));
+  el.innerHTML = list.map((r) => { const p = products.find((x) => x.slug === r.slug); const d = ts(r) ? new Date(ts(r) * 1000).toLocaleDateString('ar-EG') : '';
+    return '<div class="box" data-id="' + esc(r.id) + '"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><b>' + esc(r.name) + (r.gov ? ' · ' + esc(r.gov) : '') + '</b><span style="color:#E8A400">' + '★'.repeat(r.stars || 0) + '<span style="color:#ccc">' + '★'.repeat(5 - (r.stars || 0)) + '</span></span></div>' +
+      '<small>' + esc(p ? p.name : r.slug) + ' · ' + d + ' · ' + (r.approved ? '<span class="tag on">ظاهر</span>' : '<span class="tag off">مستني موافقتك</span>') + '</small>' +
+      '<p style="margin:8px 0">' + esc(r.text) + '</p><div class="acts">' +
+      (r.approved ? '<button class="btn s" data-a="hide">إخفاء</button>' : '<button class="btn s p" data-a="ok">موافقة ونشر</button>') +
+      '<button class="btn s r" data-a="del">حذف</button></div></div>'; }).join('');
+}
+$('rvList').onclick = async (e) => {
+  const b = e.target.closest('button[data-a]'); if (!b) return;
+  const id = b.closest('[data-id]').dataset.id, a = b.dataset.a;
+  try {
+    if (a === 'del') { if (!confirm('تحذف التقييم ده نهائي؟')) return; await deleteDoc(doc(db, 'reviews', id)); toast('اتحذف ✓'); }
+    else { await updateDoc(doc(db, 'reviews', id), { approved: a === 'ok' }); toast(a === 'ok' ? 'التقييم ظهر في صفحة المنتج ✓' : 'التقييم اتخفى ✓'); }
+  } catch (er) { toast('ماتحفظش: ' + er.code); }
 };
 
 /* ================= الطلبات ================= */
