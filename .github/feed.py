@@ -65,6 +65,14 @@ for mid in sorted(refs):
     except Exception as e:
         print('media', mid, e)
 
+# ---------- متجر التمر: ملف صغير الموقع بيقرا منه الأسعار والشحن ----------
+CAT = 'تمور الواحي'
+dates = [p for p in products if p.get('category') == CAT]
+dj = {'products': [{'id': p['id'], 'name': p.get('name', ''), 'short': p.get('short', ''), 'active': p.get('active') is not False, 'variants': p.get('variants') or []} for p in dates]}
+if settings and settings.get('shop') == 'dates': dj['shipping'] = settings.get('shipping') or {}
+if dates or 'shipping' in dj:
+    json.dump(dj, open('dates.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+
 json.dump({'list': products}, open('store-products.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
 if settings is not None:
     json.dump(settings, open('store-settings.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
@@ -81,7 +89,7 @@ def imgurl(i):
     return absu(i) if (i.startswith('http') or i.startswith('img/')) else ''
 
 rows = []
-for p in products:
+for p in dates:
     imgs = [u for u in map(imgurl, p.get('images') or []) if u]
     vs = [v for v in (p.get('variants') or []) if (v.get('price') or 0) > 0]
     if p.get('active') is False or not imgs or not vs: continue
@@ -93,26 +101,26 @@ for p in products:
         'availability': 'in stock',
         'condition': 'new',
         'price': '%d EGP' % vs[0]['price'],
-        'link': SITE + 'product.html?id=' + p['id'],
+        'link': SITE + p['id'] + '.html',
         'image_link': imgs[0],
         'additional_image_link': ','.join(imgs[1:11]),
         'brand': 'رونق',
         'product_type': ' > '.join(x for x in [cat, p.get('sub', '')] if x),
-        'google_product_category': 'Electronics > Communications > Telephony > Mobile Phone Accessories > Mobile Phone Cases' if 'جراب' in cat else 'Home & Garden > Decor > Artwork',
+        'google_product_category': 'Food, Beverages & Tobacco > Food Items > Fruits & Vegetables',
         'custom_label_0': cat,
         'custom_label_1': p.get('sub', ''),
     })
 rows.sort(key=lambda r: r['id'])
-with open('feed.csv', 'w', newline='', encoding='utf-8') as f:
-    w = csv.DictWriter(f, fieldnames=list(rows[0].keys()))
-    w.writeheader(); w.writerows(rows)
+if rows:
+  with open('feed.csv', 'w', newline='', encoding='utf-8') as f:
+      w = csv.DictWriter(f, fieldnames=list(rows[0].keys()))
+      w.writeheader(); w.writerows(rows)
 print(len(products), 'products,', len(rows), 'in feed,', len(refs), 'media')
 
 # ---------- خريطة الموقع لجوجل ----------
 import datetime
 today = datetime.date.today().isoformat()
-urls = [SITE, SITE + 'cases.html', SITE + 'frames.html', SITE + 'custom.html', SITE + 'shipping.html', SITE + 'contact.html']
-urls += [SITE + 'product.html?id=' + p['id'] for p in products if p.get('active') is not False and p.get('category') != 'دروب شيبينج']
+urls = [SITE, SITE + 'tamr-3k.html', SITE + 'tamr-700.html', SITE + 'shipping.html', SITE + 'contact.html']
 with open('sitemap.xml', 'w', encoding='utf-8') as f:
     f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n')
     for u in urls: f.write('<url><loc>%s</loc><lastmod>%s</lastmod></url>\n' % (u.replace('&', '&amp;'), today))
