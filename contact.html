@@ -1,25 +1,27 @@
-<!doctype html><html lang="ar" dir="rtl"><head>
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<title>تواصل معنا | رونق</title>
+<meta name="description" content="كلّم رونق على واتساب.">
 <meta name="theme-color" content="#0E4A52">
 <link rel="icon" href="img/icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;600;800&family=El+Messiri:wght@600;700&family=Reem+Kufi:wght@700&display=swap" media="print" onload="this.media='all'">
-<link rel="stylesheet" href="pages.css?v=25">
-<script src="config.js?v=25"></script>
-<title>تواصل معنا | رونق</title>
-</head><body>
-<header><div class="wrap"><a class="logo" href="./"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#FFB547" d="M12 0c.9 6.4 5.6 11.1 12 12-6.4.9-11.1 5.6-12 12-.9-6.4-5.6-11.1-12-12C6.4 11.1 11.1 6.4 12 0z"/></svg>رونق</a><a href="./" class="muted" style="font-size:14px">الرئيسية</a></div></header>
-<main><div class="wrap">
-<h1>تواصل معنا</h1>
-<div class="card">
-<div class="row"><span>واتساب</span><b id="waNum" dir="ltr"></b></div>
-<div class="row"><span>مواعيد الرد</span><b>كل يوم من 10 الصبح لـ 10 بالليل</b></div>
-</div>
-<a class="btn wa" id="waContact" href="#" target="_blank" rel="noopener">كلّمنا على واتساب</a>
-</div></main>
-<footer><div class="wrap"><nav><a href="shipping.html">الشحن والاستبدال</a><a href="contact.html">تواصل معنا</a></nav><div>© <span id="yr"></span> رونق · رجّع لحاجتك رونقها</div></div></footer>
-<script src="order.js?v=25"></script>
-<script>document.getElementById('waNum').textContent=STORE.whatsappDisplay;document.getElementById('waContact').href=waLink('أهلًا، عندي سؤال');</script>
-</body></html>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;600;700&family=El+Messiri:wght@700&family=Reem+Kufi:wght@700&display=swap">
+<link rel="stylesheet" href="style.css?v=32">
+<script src="config.js?v=32"></script>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="logo" href="./" aria-label="رونق، الرئيسية"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#FFB547" d="M12 0c.9 6.4 5.6 11.1 12 12-6.4.9-11.1 5.6-12 12-.9-6.4-5.6-11.1-12-12C6.4 11.1 11.1 6.4 12 0z"/></svg>رونق</a>
+  <nav><a href="./#offers">العروض</a><a href="./#about">عن التمر</a><a href="shipping.html">الشحن</a><a href="contact.html">تواصل معنا</a></nav>
+  <a class="cta sm" href="./#offers">اطلب دلوقتي</a>
+</div></header>
+<main><div class="wrap page"><h1>تواصل معنا</h1>
+<div class="box"><div class="ln"><span>واتساب</span><b id="waNum" dir="ltr"></b></div><div class="ln"><span>مواعيد الرد</span><b>كل يوم من 10 الصبح لـ10 بالليل</b></div>
+<a class="cta wab" id="waContact" href="#" target="_blank" rel="noopener">كلّمنا على واتساب</a></div></div></main>
+<footer><div class="wrap"><nav><a href="./#offers">العروض</a><a href="shipping.html">الشحن والاستبدال</a><a href="contact.html">تواصل معنا</a></nav>
+<div>صور العرض للتوضيح. © <span id="yr"></span> رونق</div></div></footer>
+<script src="order.js?v=32"></script><script>document.getElementById('waNum').textContent=STORE.whatsappDisplay;document.getElementById('waContact').href=waLink('أهلًا، عندي سؤال عن التمر');</script></body></html>

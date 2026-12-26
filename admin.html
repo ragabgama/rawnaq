@@ -220,8 +220,7 @@ body{background:var(--pg);font-family:'Cairo',system-ui,-apple-system,"Segoe UI"
  .wrap{max-width:1180px;padding:20px 24px 40px}
 }
 </style>
-<script src="config.js?v=25"></script>
-<script src="models.js?v=7"></script>
+<script src="config.js?v=32"></script>
 </head>
 <body>
 <div class="top"><div class="in"><b>لوحة تحكم رونق</b><span id="topActs" hidden><small id="who" style="opacity:.8"></small> <a id="openSite" href="./" target="_blank" rel="noopener">فتح الموقع</a> <button id="logout">خروج</button></span></div></div>
@@ -238,15 +237,15 @@ body{background:var(--pg);font-family:'Cairo',system-ui,-apple-system,"Segoe UI"
 <div class="brand"><svg viewBox="0 0 24 24"><path fill="#FFB547" d="M12 0c.9 6.4 5.6 11.1 12 12-6.4.9-11.1 5.6-12 12-.9-6.4-5.6-11.1-12-12C6.4 11.1 11.1 6.4 12 0z"/></svg>رونق · لوحة التحكم</div>
 <div class="sl">المتاجر</div>
 <div class="sites" id="sites">
-  <button type="button" data-site="main"><b>🖼️ رونق</b><small>جرابات وبراويز</small></button>
+  <button type="button" data-site="main"><b>🌴 رونق</b><small>تمور الواحي</small></button>
   <button type="button" data-site="drop"><b>🛍️ رونق ستور</b><small>دروب شيبينج مصر</small></button>
-  <button type="button" disabled title="قريبًا"><b>🌍 دروب الخليج</b><small>قريبًا</small></button>
+  <button type="button" data-site="old"><b>🗄️ الأرشيف</b><small>طلبات الجرابات والبراويز</small></button>
 </div>
 <div class="sl">القوائم</div>
 <div class="views" id="views">
   <button data-v="orders" class="on"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg><span>الطلبات</span></button>
   <button data-v="products"><svg viewBox="0 0 24 24"><path d="M3 7l9-4 9 4-9 4-9-4z"/><path d="M3 7v10l9 4 9-4V7"/><path d="M12 11v10"/></svg><span>المنتجات</span></button>
-  <button data-v="settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg><span>البانر والإعدادات</span></button>
+  <button data-v="settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg><span>الشحن</span></button>
   <button data-v="reviews"><svg viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg><span>التقييمات</span></button>
 </div>
 </aside><div class="mainc">
@@ -258,10 +257,9 @@ body{background:var(--pg);font-family:'Cairo',system-ui,-apple-system,"Segoe UI"
   <details class="help"><summary>إزاي أشتغل على الطلبات؟</summary>
     <ol>
       <li><b>دفع عند الاستلام:</b> كلّم العميل (زرار «اتصال» أو «واتساب») وأكّد المنتجات والعنوان، وغيّر الحالة لـ «اتأكد».</li>
-      <li><b>إنستاباي / فودافون كاش:</b> الطلب بيوصل «مستني الدفع». لما صورة التحويل توصلك على واتساب وتتأكد إن الفلوس وصلت، غيّر الحالة لـ «اتدفع».</li>
-      <li>دوس «نسخ للمورد» واعمل الطلب على Zink (أو تاجر) بالبيانات دي. في خانة المبلغ اللي يتحصّل من العميل، اكتب الرقم اللي في النسخة (صفر لو دفع مقدم).</li>
-      <li>اكتب رقم طلب المورد في الخانة، وغيّر الحالة لـ «اتطلب من المورد».</li>
-      <li>لما يتسلّم أو يترفض غيّر الحالة هنا. لو اترفض، القطعة بتروح «المخزون» عند Zink وتقدر تبعتها لعميل تاني.</li>
+      <li><b>فودافون كاش / إنستاباي:</b> الطلب بيوصل «مستني الدفع». لما صورة التحويل توصلك وتتأكد إن الفلوس دخلت حسابك، غيّر الحالة لـ «اتدفع»، والمبلغ اللي بوسطة تحصّله يبقى صفر.</li>
+      <li>اعمل شحنة على بوسطة بالاسم والعنوان، والمبلغ اللي يتحصّل هو «الإجمالي» لو الدفع عند الاستلام.</li>
+      <li>اكتب رقم الشحنة في الخانة، وغيّر الحالة لـ «اتشحن»، وبعدين «اتسلم» أو «رفض الاستلام».</li>
     </ol>
   </details>
   <div class="periods" id="periods"></div>
@@ -291,19 +289,12 @@ body{background:var(--pg);font-family:'Cairo',system-ui,-apple-system,"Segoe UI"
 <div class="wrap" id="v-products" hidden>
   <div id="plistView">
     <div class="bar"><h2>المنتجات</h2><button class="btn" id="newP">+ منتج جديد</button></div>
-    <div class="views" id="pscope" style="padding:0 0 12px;max-width:none"><button type="button" data-s="main" class="on">🖼️ منتجات رونق (جرابات وبراويز)</button><button type="button" data-s="drop">🛒 متجر العربيات (دروب شيبينج)</button></div>
+    <div class="views" id="pscope" style="padding:0 0 12px;max-width:none"><button type="button" data-s="main" class="on">🌴 تمور الواحي</button><button type="button" data-s="drop">🛒 متجر العربيات (دروب شيبينج)</button></div>
     <div class="box" id="dropHint" hidden>
       <h3>🛒 منتجات متجر العربيات</h3>
       <small>المنتجات دي بتظهر في <a href="https://ragabgama.github.io/rawnaq-shop/" target="_blank" rel="noopener" dir="ltr">rawnaq-shop</a> بس، مش في موقع الجرابات. أي تعديل هنا (السعر، الصور، الكلام، العروض، الإخفاء) بيظهر في المتجر على طول من غير ما نعمل صفحة جديدة. علشان تضيف منتج جديد من تاجر: دوس «+ منتج جديد»، اكتب الاسم والكلام، ارفع الصور، اكتب الأسعار وتكلفة تاجر، واختار اسم للصفحة بالإنجليزي، وبعدين احفظ.</small>
     </div>
-    <div class="box" id="stockBox">
-      <h3>📱 موديلات الموبايل الخلصانة عند المورد</h3>
-      <small>علّم على أي موديل خلص عند Zink، وهيتقفل في الموقع على طول: العميل مش هيقدر يختاره ولا يطلبه، ولو في السلة هيطلبوا منه يغيّره. شيل العلامة لما يرجع.</small>
-      <div id="stockOut" style="margin:8px 0"></div>
-      <input type="search" id="stockQ" placeholder="دوّر على موديل… مثلًا iPhone 17 أو A54" style="width:100%;padding:9px;border:1px solid #ccc;border-radius:10px;font:inherit">
-      <div id="stockList" style="display:grid;gap:4px;margin-top:8px;max-height:260px;overflow:auto"></div>
-    </div>
-    <div class="plist" id="plist"></div>
+        <div class="plist" id="plist"></div>
   </div>
 
   <form id="pform" hidden novalidate>
@@ -343,14 +334,14 @@ body{background:var(--pg);font-family:'Cairo',system-ui,-apple-system,"Segoe UI"
     </div>
 
     <div class="box">
-      <h3>الأسعار والمقاسات</h3>
-      <small style="margin-bottom:8px">السعر هنا <b>من غير الشحن</b> (الشحن بيتحسب لوحده في السلة حسب المحافظة). لو المنتج بسعر واحد، سيب سطر واحد واسم المقاس فاضي. تكلفة المورد مش بتظهر للعملاء.</small>
-      <div class="fld" style="max-width:280px"><label for="f_vlabel">اسم الاختيار</label><input type="text" id="f_vlabel" maxlength="30" placeholder="المقاس"></div>
+      <h3>العروض والأسعار</h3>
+      <small style="margin-bottom:8px">السعر هنا <b>من غير الشحن</b> (الشحن بيتحسب لوحده حسب المحافظة، إلا العرض اللي عليه علامة «شحن مجاني»). ابدأ اسم العرض بعدد العلب، زي «علبة واحدة» و«علبتين» و«5 علب». التكلفة مش بتظهر للعملاء.</small>
+      <div class="fld" style="max-width:280px"><label for="f_vlabel">اسم الاختيار</label><input type="text" id="f_vlabel" maxlength="30" placeholder="العرض"></div>
       <div class="vrows" id="vrows"></div>
-      <button type="button" class="btn s" id="addV">+ مقاس / نوع تاني</button>
+      <button type="button" class="btn s" id="addV">+ عرض تاني</button>
     </div>
 
-    <div class="box mainOnly">
+    <div class="box mainOnly" style="display:none">
       <h3>اختيار من قايمة (زي موديل الموبايل)</h3>
       <div class="two">
         <div class="fld"><label for="f_clabel">اسم القايمة</label><input type="text" id="f_clabel" maxlength="30" placeholder="موديل الموبايل"></div>
@@ -359,13 +350,13 @@ body{background:var(--pg);font-family:'Cairo',system-ui,-apple-system,"Segoe UI"
       <div class="fld"><label for="f_choices">الاختيارات (كل واحد في سطر)</label><textarea id="f_choices" rows="5" placeholder="iPhone 15&#10;iPhone 15 Pro&#10;Samsung A54"></textarea><small>سيبها فاضية لو المنتج مش محتاج قايمة. لو موديل معين سعره مختلف اكتبه كده: <b dir="ltr">iPhone 17 Pro Max | 279</b>. وللبراويز ممكن تستخدمها للون البرواز (أسود، أبيض).</small></div>
     </div>
 
-    <div class="box mainOnly">
+    <div class="box mainOnly" style="display:none">
       <h3>📸 العميل يرفع صورته</h3>
       <label class="chk" style="margin-bottom:10px"><input type="checkbox" id="f_upload"> العميل لازم يرفع صورة عشان يطلب المنتج ده (زي «جراب بصورتك» أو «برواز بصورتك»)</label>
       <div class="two"><div class="fld"><label for="f_maxup">أقصى عدد صور</label><select id="f_maxup"><option value="1">صورة واحدة</option><option value="2">صورتين</option><option value="3">3 صور</option></select><small>المنتج ده هيظهر في صفحة «اطبع صورتك»، وبيتدفع مقدم أوتوماتيك.</small></div></div>
     </div>
 
-    <div class="box mainOnly">
+    <div class="box mainOnly" style="display:none">
       <h3>✍️ اسم أو كلام على التصميم</h3>
       <label class="chk" style="margin-bottom:10px"><input type="checkbox" id="f_custom"> العميل يقدر يكتب اسمه أو كلام على التصميم</label>
       <div class="two">
@@ -382,7 +373,7 @@ body{background:var(--pg);font-family:'Cairo',system-ui,-apple-system,"Segoe UI"
     <div class="box">
       <h3>المورد</h3>
       <div class="two">
-        <div class="fld"><label for="f_surl">لينك المنتج عند المورد (Zink / تاجر)</label><input type="url" id="f_surl" dir="ltr" placeholder="https://www.zinkprint.co/ar/products/..."><small>عشان زرار «فتح عند المورد» في الطلبات.</small></div>
+        <div class="fld"><label for="f_surl">لينك المنتج عند المورد (اختياري)</label><input type="url" id="f_surl" dir="ltr" placeholder="https://www.zinkprint.co/ar/products/..."><small>عشان زرار «فتح عند المورد» في الطلبات.</small></div>
         <div class="fld"><label for="f_sku">كود المنتج / التصميم عند المورد</label><input type="text" id="f_sku" dir="ltr" maxlength="60"></div>
       </div>
     </div>
@@ -408,77 +399,14 @@ body{background:var(--pg);font-family:'Cairo',system-ui,-apple-system,"Segoe UI"
 <!-- ================= البانر والإعدادات ================= -->
 <div class="wrap" id="v-settings" hidden>
   <div class="box" id="dropSet" hidden><h3>⚙️ إعدادات رونق ستور</h3><small>أسعار الشحن (أسعار تاجر) ورقم الواتساب والبيكسل ثابتين في إعدادات المتجر نفسه. لو عايز تغيّر حاجة منهم قولّي وأنا أغيّرها. المنتجات والأسعار والعروض بتتعدّل من «المنتجات».</small></div>
-  <div class="bar"><h2>البانر والإعدادات</h2><a class="btn s" href="./" target="_blank" rel="noopener">شوف الموقع</a></div>
-
-  <div class="box">
-    <h3>🖼️ صور البنر (بتتقلب لوحدها في أول الصفحة)</h3>
-    <small style="margin-bottom:8px">ارفع صورة مقاسها <b>1400 × 600</b> بالظبط (عرض × طول)، والكلام يكون مكتوب في التصميم نفسه. تقدر تحط لحد 5 صور، وكل صورة ممكن تحط لها لينك (زي cases.html أو frames.html أو لينك منتج). لو مفيش ولا صورة، بيظهر البانر بالكلام اللي تحت.</small>
-    <div id="slidesBox" class="slides"></div>
-    <label class="btn p" style="margin:8px 0 0">+ رفع صورة بنر<input type="file" id="sl_file" accept="image/*" hidden></label>
-  </div>
-
-  <div class="box">
-    <h3>البانر بالكلام (لو مفيش صور فوق)</h3>
-    <div class="bprev"><div><b id="bpTitle"></b><span id="bpSub"></span></div><img id="bpImg" alt="" src="img/hero.png"></div>
-    <div class="fld"><label>صورة البانر</label>
-      <div style="display:flex;gap:8px;flex-wrap:wrap">
-        <label class="btn p" style="margin:0">رفع صورة<input type="file" id="b_file" accept="image/*" hidden></label>
-        <button type="button" class="btn s" id="b_url">صورة بلينك</button>
-        <button type="button" class="btn r" id="b_rm">رجّع صورة رونق الأصلية</button>
-      </div>
-      <small>الصورة بتظهر جنب الكلام (وعلى الموبايل فوقه). أحسن حاجة صورة PNG من غير خلفية، أو صورة مربعة تقريبًا.</small>
-    </div>
-    <label class="chk" style="margin-bottom:12px"><input type="checkbox" id="b_off"> صورتي فيها الكلام خلاص (اعرض الصورة بس بعرض الصفحة)</label>
-    <div class="fld"><label for="b_kick">الكلمة الصغيرة فوق العنوان</label><input type="text" id="b_kick" maxlength="60" placeholder="تصميمات خاصة · مطبوعة مخصوص ليك"></div>
-    <div class="fld"><label for="b_title">العنوان الكبير</label><input type="text" id="b_title" maxlength="80" placeholder="رجّع لبيتك وموبايلك رونقهم"></div>
-    <div class="fld"><label for="b_sub">الكلام تحت العنوان</label><input type="text" id="b_sub" maxlength="200"></div>
-    <div class="two">
-      <div class="fld"><label for="b_btn">كلمة الزرار</label><input type="text" id="b_btn" maxlength="30" placeholder="تسوّق دلوقتي"></div>
-      <div class="fld"><label for="b_top">الشريط اللي فوق خالص</label><input type="text" id="b_top" maxlength="90" placeholder="توصيل لكل المحافظات · ادفع كاش أو أونلاين"></div>
-    </div>
-  </div>
-
-  <div class="box">
-    <h3>الدفع</h3>
-    <div class="two">
-      <div class="fld"><label for="s_ip">حساب إنستاباي (أو رقمه)</label><input type="text" id="s_ip" dir="ltr" maxlength="40"></div>
-      <div class="fld"><label for="s_iplink">لينك الدفع بإنستاباي (من الأبلكيشن)</label><input type="url" id="s_iplink" dir="ltr" maxlength="200" placeholder="https://ipn.eg/S/..."></div>
-      <div class="fld"><label for="s_vf">رقم فودافون كاش</label><input type="text" id="s_vf" dir="ltr" maxlength="20"></div>
-    </div>
-    <label class="chk"><input type="checkbox" id="s_cod" checked> الدفع عند الاستلام متاح (للمنتجات العادية)</label>
-  </div>
-
-  <div class="box offerbox">
-    <h3>🏷️ الخصم على المنتجات</h3>
-    <small style="margin-bottom:8px">اكتب نسبة الخصم ودوس «طبّق الخصم». السعر القديم بيظهر مشطوب جنب السعر الجديد وعليه علامة «خصم X%». اكتب 0 عشان تلغي الخصم وترجع السعر الأصلي.</small>
-    <div class="two">
-      <div class="fld"><label for="d_cases">جرابات الموبايل: خصم %</label><input type="number" min="0" max="90" id="d_cases"><small id="d_casesEx"></small></div>
-      <div class="fld"><label for="d_frames">براويز ولوحات: خصم %</label><input type="number" min="0" max="90" id="d_frames"><small id="d_framesEx"></small></div>
-    </div>
-    <label class="chk"><input type="checkbox" id="d_custom"> الخصم يشمل المنتجات المخصوصة كمان (بصورتك / باسمك)</label>
-    <button type="button" class="btn p" id="d_apply">طبّق الخصم</button>
-  </div>
-
-  <div class="box offerbox">
-    <h3>🎁 عروض الكمية في الجرابات (اشتري أكتر وادفع أقل)</h3>
-    <small style="margin-bottom:8px">لما العميل يشتري كذا جراب (أي تصميمات)، بيدفع السعر ده بدل سعر القطع لوحدها. سيب الخانة فاضية لو مش عايز العرض ده.</small>
-    <div class="shipg" id="bundleg"></div>
-    <label style="display:block;margin-top:10px">🚚 شحن مجاني لو الطلب (بعد الخصم) أكتر من أو يساوي: <input type="number" min="0" id="s_free" style="max-width:140px"> ج <small>(اكتب 0 عشان تقفل العرض)</small></label>
-  </div>
-
-  <div class="box">
-    <h3>⭐ آراء العملاء</h3>
-    <small style="margin-bottom:8px">اكتب كل رأي في سطر كده: الاسم | المحافظة | الكلام. حط آراء حقيقية بس (من واتساب أو الكومنتات). لو سبتها فاضية، الجزء ده مش هيظهر في الموقع.</small>
-    <textarea id="s_rev" rows="5" placeholder="منة | الجيزة | الجراب وصل حلو جدا والطباعة زي الصورة بالظبط"></textarea>
-  </div>
-
+  <div class="bar"><h2>الشحن</h2><a class="btn s" href="./" target="_blank" rel="noopener">شوف الموقع</a></div>
   <div class="box">
     <h3>أسعار الشحن لكل محافظة</h3>
-    <small style="margin-bottom:8px">ده اللي العميل بيدفعه شحن (مرة واحدة للأوردر). الأرقام دي أسعار Zink، عدّلها لو اتغيّرت.</small>
+    <small style="margin-bottom:8px">ده اللي العميل بيدفعه شحن (مرة واحدة للطلب). الأرقام دي أسعار بوسطة، عدّلها لو اتغيّرت. التعديل بيوصل الموقع خلال نص ساعة تقريبًا.</small>
     <div class="shipg" id="shipg"></div>
   </div>
 
-  <button class="btn" id="s_save" type="button" style="width:100%">حفظ كل الإعدادات</button>
+  <button class="btn" id="s_save" type="button" style="width:100%">حفظ أسعار الشحن</button>
 </div>
 </div></div></div>
 <div class="toast" id="toast"></div>
@@ -515,7 +443,8 @@ function bundleDisc(items) {
   while (left >= bl[0].qty) { const b = left >= max.qty ? max : bl.filter((x) => x.qty <= left).pop(); let s = 0; for (let k = 0; k < b.qty; k++) s += units[pos + k]; if (s > b.total) d += s - b.total; pos += b.qty; left -= b.qty; }
   return Math.round(d);
 }
-const shipOf = (gov) => { const m = Object.assign({}, S.shipping, settings.shipping || {}); return Number(m[gov]) || 0; };
+const datesSet = () => settings.shop === 'dates';
+const shipOf = (gov) => { const m = Object.assign({}, S.shipping, datesSet() ? settings.shipping || {} : {}); return Number(m[gov]) || 0; };
 function toast(t, ms) { const x = $('toast'); x.textContent = t; x.style.display = 'block'; clearTimeout(toast.t); toast.t = setTimeout(() => { x.style.display = 'none'; }, ms || 2400); }
 
 /* ---------- الدخول ---------- */
@@ -547,30 +476,32 @@ function listen() {
   }, denied));
   subs.push(onSnapshot(collection(db, 'products'), (snap) => {
     products = snap.docs.map((s) => Object.assign({ id: s.id }, s.data())).sort((a, b) => (a.order || 0) - (b.order || 0));
-    try { fillSale(); } catch (e) {}
-    renderProducts(); fillPF(); rebuild();
+        renderProducts(); fillPF(); rebuild();
   }, () => {}));
   subs.push(onSnapshot(collection(db, 'reviews'), (snap) => { reviews = snap.docs.map((s) => Object.assign({ id: s.id }, s.data())); renderReviews(); }, () => {}));
   subs.push(onSnapshot(collection(db, 'costs'), (snap) => { costs = {}; snap.docs.forEach((s) => { costs[s.id] = s.data(); }); rebuild(); }, () => {}));
   subs.push(onSnapshot(doc(db, 'settings', 'blocked'), (s) => { blockedH = s.exists() && Array.isArray(s.data().h) ? s.data().h : []; render(); }, () => {}));
-  subs.push(onSnapshot(doc(db, 'settings', 'stock'), (s) => { outModels = s.exists() && Array.isArray(s.data().out) ? s.data().out : []; renderStock(); }, () => {}));
   subs.push(onSnapshot(doc(db, 'settings', 'store'), (s) => { settings = s.exists() ? s.data() : {}; fillSettings(); rebuild(); }, () => {}));
 }
 
 /* ---------- الموقع المختار (رونق / رونق ستور) ---------- */
 let site = LS.get('rq_site') === 'drop' ? 'drop' : 'main';
 const DROP_CAT = 'دروب شيبينج';
+const isDates = (id) => String(id).indexOf('tamr-') === 0 || ((products.find((p) => p.id === id) || {}).category === S.datesCat);
+const orderSite = (o) => (isDropOrder(o) ? 'drop' : (o.pids || []).some(isDates) ? 'main' : 'old');
 const isDropOrder = (o) => String(o.src || '').indexOf('drop/') === 0 || (o.pids || []).some((id) => String(id).indexOf('drop-') === 0 || ((products.find((p) => p.id === id) || {}).category === DROP_CAT));
 function setSite(v) {
   site = v; LS.set('rq_site', v);
   [].forEach.call($('sites').querySelectorAll('[data-site]'), (b) => b.classList.toggle('on', b.dataset.site === v));
   $('openSite').href = v === 'drop' ? 'https://ragabgama.github.io/rawnaq-shop/' : './';
-  const v3 = $('views').querySelector('[data-v=settings] span'); if (v3) v3.textContent = v === 'drop' ? 'الإعدادات' : 'البانر والإعدادات';
-  if ($('siteName')) $('siteName').textContent = v === 'drop' ? 'رونق ستور · دروب شيبينج مصر' : 'رونق · جرابات وبراويز';
+  const v3 = $('views').querySelector('[data-v=settings] span'); if (v3) v3.textContent = v === 'drop' ? 'الإعدادات' : 'الشحن';
+  if ($('siteName')) $('siteName').textContent = v === 'drop' ? 'رونق ستور · دروب شيبينج مصر' : v === 'old' ? 'الأرشيف · طلبات الجرابات والبراويز القديمة' : 'رونق · تمور الواحي';
   $('dropSet').hidden = v !== 'drop';
   [].forEach.call($('v-settings').children, (c) => { if (c.id !== 'dropSet' && !c.classList.contains('bar')) c.style.display = v === 'drop' ? 'none' : ''; });
-  const ps = $('pscope') && $('pscope').querySelector('[data-s=' + v + ']'); if (ps) ps.click();
+  if (v === 'old') $('views').querySelector('[data-v=orders]').click();
+  const ps = $('pscope') && $('pscope').querySelector('[data-s=' + (v === 'drop' ? 'drop' : 'main') + ']'); if (ps) ps.click();
   if ($('pscope')) $('pscope').hidden = true;
+  $('newP').hidden = v !== 'drop'; // صفحات التمر ثابتة: علبتين بس
   tab = 'الكل'; $('pf').value = ''; fillPF(); render();
 }
 $('sites').addEventListener('click', (e) => { const b = e.target.closest('[data-site]'); if (b && !b.disabled) setSite(b.dataset.site); });
@@ -580,6 +511,7 @@ const openO = new Set();
 $('views').onclick = (e) => {
   const b = e.target.closest('button'); if (!b) return;
   [].forEach.call($('views').children, (x) => x.classList.toggle('on', x === b));
+  if (site === 'old' && b.dataset.v !== 'orders') setSite('main');
   ['orders', 'products', 'settings', 'reviews'].forEach((v) => { $('v-' + v).hidden = v !== b.dataset.v; });
   window.scrollTo(0, 0);
 };
@@ -594,7 +526,7 @@ function renderReviews() {
   if (!reviews.length) { el.innerHTML = '<div class="empty">لسه مفيش تقييمات. ابعت للعميل بعد الاستلام لينك المنتج وفي آخره <b dir="ltr">#review</b></div>'; return; }
   const ts = (r) => (r.createdAt && r.createdAt.seconds) || 0;
   const list = reviews.slice().sort((x, y) => (x.approved === y.approved ? ts(y) - ts(x) : x.approved ? 1 : -1));
-  el.innerHTML = list.map((r) => { const p = products.find((x) => x.slug === r.slug); const d = ts(r) ? new Date(ts(r) * 1000).toLocaleDateString('ar-EG') : '';
+  el.innerHTML = list.map((r) => { const p = products.find((x) => x.slug === r.slug || x.id === r.slug); const d = ts(r) ? new Date(ts(r) * 1000).toLocaleDateString('ar-EG') : '';
     return '<div class="box" data-id="' + esc(r.id) + '"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><b>' + esc(r.name) + (r.gov ? ' · ' + esc(r.gov) : '') + '</b><span style="color:#E8A400">' + '★'.repeat(r.stars || 0) + '<span style="color:#ccc">' + '★'.repeat(5 - (r.stars || 0)) + '</span></span></div>' +
       '<small>' + esc(p ? p.name : r.slug) + ' · ' + d + ' · ' + (r.approved ? '<span class="tag on">ظاهر</span>' : '<span class="tag off">مستني موافقتك</span>') + '</small>' +
       '<p style="margin:8px 0">' + esc(r.text) + '</p><div class="acts">' +
@@ -647,11 +579,14 @@ function rebuild() {
       const pp0 = r.items[0] && r.items[0].pp, pd = pp0 && pp0.pd ? Number(pp0.pd) : 0;
       if (disc !== bundleDisc(items) + Math.round(fd) + pd) bad = true;
       profit -= disc;
+      const dates = items.some((i) => isDates(i.pid));
+      const freeV = dates && items.some((i) => { const p = prodById(i.pid) || (S.products || []).find((x) => x.id === i.pid); const v = p && p.variants.find((x) => x.name === i.variant); return v && v.free; });
       const fso = settings.freeShipOver != null && settings.freeShipOver !== '' ? Number(settings.freeShipOver) : (S.freeShipOver || 0);
       // رسوم الدفع عند الاستلام (10 ج) بتتسجل مع الشحن
+      if (!dates && r.taagerNo !== undefined && !items.some((i) => { const p = prodById(i.pid); return p && p.category === 'دروب شيبينج'; })) bad = false; // طلبات قديمة بأسعار قديمة
       const isDrop = items.some((i) => { const p = prodById(i.pid); return p && p.category === 'دروب شيبينج'; });
-      const expSh = isDrop ? (TAAGER_SHIP[r.gov] || 100) : fso > 0 && sub - disc >= fso ? 0 : shipOf(r.gov), codF = Number(settings.codFee != null ? settings.codFee : (S.codFee || 0)) || 0;
-      if (Number(r.shipping) !== expSh && Number(r.shipping) !== expSh + codF) bad = true;
+      const expSh = dates ? (freeV ? 0 : shipOf(r.gov)) : isDrop ? (TAAGER_SHIP[r.gov] || 100) : fso > 0 && sub - disc >= fso ? 0 : shipOf(r.gov), codF = Number(settings.codFee != null ? settings.codFee : (S.codFee || 0)) || 0;
+      if ((dates || isDrop) && Number(r.shipping) !== expSh && Number(r.shipping) !== expSh + codF) bad = true;
       return Object.assign(base, { items, discount: disc, subtotal: Number(r.subtotal), shipping: Number(r.shipping), total: Number(r.total), profit: known ? profit : null, bad,
         custom: items.some((i) => i.custom || (i.uploads && i.uploads.length)), pids: items.map((i) => i.pid) });
     }
@@ -675,13 +610,13 @@ function inPeriod(o) {
   const d = new Date(today + 'T00:00:00Z'); d.setUTCDate(d.getUTCDate() - (Number(period) - 1));
   return o.time.slice(0, 10) >= d.toISOString().slice(0, 10);
 }
-const cur = () => orders.filter((o) => (site === 'drop') === isDropOrder(o) && inPeriod(o) && (!$('pf').value || o.pids.includes($('pf').value)));
+const cur = () => orders.filter((o) => orderSite(o) === site && inPeriod(o) && (!$('pf').value || o.pids.includes($('pf').value)));
 $('spend').oninput = function () { LS.set('rq_spend_' + site + '_' + period, this.value); renderStats(cur()); };
 $('q').oninput = () => { renderList(cur()); loadUpThumbs(); };
 $('pf').onchange = () => render();
 function fillPF() {
   const v = $('pf').value;
-  $('pf').innerHTML = '<option value="">كل المنتجات</option>' + products.filter((p) => (site === 'drop') === (p.category === DROP_CAT)).map((p) => '<option value="' + esc(p.id) + '">' + esc(p.name) + '</option>').join('');
+  $('pf').innerHTML = '<option value="">كل المنتجات</option>' + products.filter((p) => (site === 'drop' ? p.category === DROP_CAT : site === 'main' ? p.category === S.datesCat : p.category !== DROP_CAT && p.category !== S.datesCat)).map((p) => '<option value="' + esc(p.id) + '">' + esc(p.name) + '</option>').join('');
   $('pf').value = v;
   const subs = [...new Set(['عربي', 'بنات', 'شباب', 'كورة', 'أنمي', 'مصري', 'فينتدج', 'بصورتك', 'باسمك', 'طقم 3 براويز', 'طقم بروازين', 'فن إسلامي', 'غرف الأطفال', 'مودرن'].concat(products.map((p) => p.sub).filter(Boolean)))];
   $('subList').innerHTML = subs.map((c) => '<option value="' + esc(c) + '">').join('');
@@ -776,7 +711,7 @@ function renderStats(list) {
   $('adOut').innerHTML = out;
 }
 function renderChart() {
-  const all = orders.filter((o) => (site === 'drop') === isDropOrder(o));
+  const all = orders.filter((o) => orderSite(o) === site);
   const days = [], today = new Date().toLocaleDateString('en-CA', { timeZone: 'Africa/Cairo' });
   for (let k = 13; k >= 0; k--) { const d = new Date(today + 'T00:00:00Z'); d.setUTCDate(d.getUTCDate() - k); days.push(d.toISOString().slice(0, 10)); }
   const tot = days.map((d) => all.filter((o) => o.time.slice(0, 10) === d).length);
@@ -958,7 +893,7 @@ function askUrl() {
 
 /* ================= المنتجات ================= */
 function catOptions(cur) {
-  const cats = [...new Set(S.categories.concat(products.map((p) => p.category).filter(Boolean)).concat(cur ? [cur] : []))];
+  const cats = [...new Set(S.categories.concat([DROP_CAT]).concat(cur ? [cur] : []))];
   return '<option value="">من غير قسم</option>' + cats.map((c) => '<option>' + esc(c) + '</option>').join('');
 }
 const DROPCAT = 'دروب شيبينج', SHOP_URL = 'https://ragabgama.github.io/rawnaq-shop/';
@@ -969,30 +904,41 @@ $('pscope').onclick = (e) => {
   const b = e.target.closest('[data-s]'); if (!b) return;
   pscope = b.dataset.s;
   [].forEach.call($('pscope').children, (x) => x.classList.toggle('on', x === b));
-  $('dropHint').hidden = pscope !== 'drop'; $('stockBox').hidden = pscope === 'drop';
+  $('dropHint').hidden = pscope !== 'drop';
   renderProducts();
 };
 function lowest(p) { const v = variantsOf(p); return v.length ? Math.min.apply(null, v.map((x) => Number(x.price))) : 0; }
 function renderProducts() {
   const el = $('plist');
-  const nD = products.filter(isDropP).length;
-  $('pscope').children[0].textContent = '🖼️ منتجات رونق (' + (products.length - nD) + ')';
+  const nD = products.filter(isDropP).length, nT = products.filter((p) => p.category === S.datesCat).length;
+  $('pscope').children[0].textContent = '🌴 تمور الواحي (' + nT + ')';
   $('pscope').children[1].textContent = '🛒 متجر العربيات (' + nD + ')';
-  const list = products.filter((p) => (pscope === 'drop') === isDropP(p));
-  if (!list.length) { el.innerHTML = '<div class="empty" style="grid-column:1/-1">لسه مفيش منتجات هنا. دوس «+ منتج جديد».</div>'; return; }
+  const list = products.filter((p) => (pscope === 'drop' ? isDropP(p) : p.category === S.datesCat));
+  if (!list.length) { el.innerHTML = '<div class="empty" style="grid-column:1/-1">لسه مفيش منتجات هنا.' + (pscope === 'drop' ? '' : '<br><button type="button" class="btn p" id="seedDates" style="margin-top:10px">حط علبتين الواحي بأسعارهم</button>') + '</div>'; return; }
   el.innerHTML = list.map((p) => { const d = isDropP(p), on = d ? p.shopOn === true : p.active !== false; return '<div class="pcard" data-id="' + esc(p.id) + '">' +
     '<div class="ph"><img data-src="' + esc((p.images || [])[0] || '') + '" alt=""></div>' +
     '<div class="bd"><div class="nm">' + esc(p.name) + '</div>' +
     '<div><span class="tag ' + (on ? 'on">' + (d ? 'ظاهر في متجر العربيات' : 'ظاهر في الموقع') : 'off">مخفي') + '</span> · ' + (d ? (p.slug ? '<span dir="ltr">' + esc(p.slug) + '</span>' : '<span class="warn">محتاج اسم صفحة</span>') : esc(p.category || 'من غير قسم')) + '</div>' +
-    '<div>من <b>' + fmt(lowest(p)) + ' ج</b> · ' + variantsOf(p).length + ' مقاس' + (p.allowUpload ? ' · 📸 بصورة العميل' : '') + (p.allowCustom ? ' · ✍️ اسم' : '') + (p.variants ? '' : ' · <span class="warn">محتاج تعديل</span>') + '</div>' +
+    '<div>من <b>' + fmt(lowest(p)) + ' ج</b> · ' + variantsOf(p).length + ' عرض' + (p.allowUpload ? ' · 📸 بصورة العميل' : '') + (p.allowCustom ? ' · ✍️ اسم' : '') + (p.variants ? '' : ' · <span class="warn">محتاج تعديل</span>') + '</div>' +
     '<div class="acts"><button class="btn s p" data-a="edit">تعديل</button>' +
     '<button class="btn s" data-a="toggle">' + (on ? 'إخفاء' : 'إظهار') + '</button>' +
     '<button class="btn s" data-a="dup">نسخة</button>' +
-    '<a class="btn s" target="_blank" rel="noopener" href="' + (d ? (p.slug ? shopPage(p.slug) : SHOP_URL) : 'product.html?id=' + encodeURIComponent(p.id)) + '">فتح</a>' +
+    '<a class="btn s" target="_blank" rel="noopener" href="' + (d ? (p.slug ? shopPage(p.slug) : SHOP_URL) : encodeURIComponent(p.id) + '.html') + '">فتح</a>' +
     '<button class="btn s r" data-a="del">حذف</button></div></div></div>'; }).join('');
   [].forEach.call(el.querySelectorAll('img[data-src]'), (im) => { if (im.dataset.src) setImg(im, im.dataset.src); });
 }
 $('plist').addEventListener('click', async (e) => {
+  // أول مرة بس: بيسجل العلبتين بالأسعار اللي في config.js
+  if (e.target.id === 'seedDates') {
+    const unit = { 'tamr-3k': 185, 'tamr-700': 42 }, b = writeBatch(db);
+    S.products.forEach((p, i) => {
+      b.set(doc(db, 'products', p.id), { name: p.name, category: S.datesCat, sub: '', short: p.short, description: '', images: [p.image + '.jpg'], video: '', variantLabel: 'العرض',
+        variants: p.variants.map((v) => Object.assign({ name: v.name, price: v.price, was: v.was }, v.free ? { free: true } : {})), choiceLabel: '', choices: [], allowUpload: false, maxUploads: 1, allowCustom: false, customFee: 0, customHint: '', supplierUrl: '', sku: p.id, active: true, order: i + 1, updatedAt: serverTimestamp() });
+      const v = {}; p.variants.forEach((x) => { v[x.name] = x.qty * unit[p.id]; }); b.set(doc(db, 'costs', p.id), { v });
+    });
+    try { await b.commit(); toast('العلبتين اتسجلوا ✓'); } catch (er) { toast('ماتحفظش: ' + er.code); }
+    return;
+  }
   const a = e.target.closest('[data-a]'); if (!a) return;
   const p = products.find((x) => x.id === a.closest('.pcard').dataset.id); if (!p) return;
   if (a.dataset.a === 'edit') openForm(p);
@@ -1112,17 +1058,17 @@ function addVRow(v) {
   v = v || {};
   const d = document.createElement('div'); d.className = 'vr';
   d.innerHTML =
-    '<div class="nmf"><label>المقاس / النوع</label><input type="text" data-k="name" maxlength="40" placeholder="مثلًا 30×40 سم" value="' + esc(v.name || '') + '"></div>' +
+    '<div class="nmf"><label>العرض</label><input type="text" data-k="name" maxlength="40" placeholder="مثلًا 3 علب" value="' + esc(v.name || '') + '"></div>' +
     '<div><label>السعر *</label><input type="number" data-k="price" min="1" inputmode="numeric" value="' + esc(v.price || '') + '"></div>' +
     '<div><label>قبل الخصم</label><input type="number" data-k="was" min="0" inputmode="numeric" value="' + esc(v.was || '') + '"></div>' +
-    '<div><label>تكلفة المورد</label><input type="number" data-k="cost" min="0" inputmode="numeric" value="' + esc(v.cost != null ? v.cost : '') + '"></div>' +
-    '<div><button type="button" class="btn s r" data-x title="شيل">✕</button></div><div class="prof"></div>';
+    '<div><label>تكلفة العلب</label><input type="number" data-k="cost" min="0" inputmode="numeric" value="' + esc(v.cost != null ? v.cost : '') + '"></div>' +
+    '<div><button type="button" class="btn s r" data-x title="شيل">✕</button></div><label class="chk" style="grid-column:1/-1"><input type="checkbox" data-k="free"' + (v.free ? ' checked' : '') + '> شحن مجاني على العرض ده</label><div class="prof"></div>';
   $('vrows').appendChild(d); calcV(d); if ($('dropBox') && !$('dropBox').hidden) defVarOpts();
 }
 function calcV(d) {
   const g = (k) => Number(d.querySelector('[data-k=' + k + ']').value) || 0;
   const price = g('price'), cost = g('cost'), el = d.querySelector('.prof');
-  el.innerHTML = price && cost ? 'ربحك في القطعة: <b style="color:' + (price - cost > 0 ? 'var(--green)' : 'var(--red)') + '">' + fmt(price - cost) + ' ج</b> (الشحن على العميل)' : '';
+  el.innerHTML = price && cost ? 'الفرق بين السعر والتكلفة: <b style="color:' + (price - cost > 0 ? 'var(--green)' : 'var(--red)') + '">' + fmt(price - cost) + ' ج</b> (قبل الإعلان والمرتجع' + (d.querySelector('[data-k=free]').checked ? ' والشحن اللي عليك' : '') + ')' : '';
 }
 $('vrows').addEventListener('input', (e) => { const d = e.target.closest('.vr'); if (d) calcV(d); });
 $('vrows').addEventListener('click', (e) => {
@@ -1131,12 +1077,6 @@ $('vrows').addEventListener('click', (e) => {
   e.target.closest('.vr').remove(); dirty = true;
 });
 $('addV').onclick = () => { if ($('vrows').children.length >= 10) return toast('كفاية 10'); addVRow(); };
-$('zinkModels').onclick = () => {
-  if ($('f_choices').value.trim() && !confirm('هيستبدل القايمة اللي مكتوبة. تمام؟')) return;
-  $('f_choices').value = (window.ZINK_MODELS || []).join('\n');
-  if (!$('f_clabel').value) $('f_clabel').value = 'موديل الموبايل';
-  dirty = true; toast('اتحطت ' + (window.ZINK_MODELS || []).length + ' موديل');
-};
 
 /* حفظ المنتج */
 $('pform').addEventListener('submit', async (e) => {
@@ -1151,7 +1091,7 @@ $('pform').addEventListener('submit', async (e) => {
     if (!(price > 0)) err = 'اكتب سعر كل مقاس';
     else if (variants.some((x) => x.name === nm)) err = 'فيه مقاسين بنفس الاسم';
     if (err) return;
-    variants.push({ name: nm, price, was });
+    variants.push(Object.assign({ name: nm, price, was }, d.querySelector('[data-k=free]').checked ? { free: true } : {}));
     if (cost !== '') costMap[vkey(nm)] = Math.round(Number(cost)) || 0;
   });
   if (err) return toast(err);
@@ -1192,12 +1132,11 @@ $('pform').addEventListener('submit', async (e) => {
 });
 
 /* ================= البانر والإعدادات ================= */
-let bannerImg = null, settingsDirty = false, slides = [];
-const ship0 = () => Object.assign({}, S.shipping, settings.shipping || {});
+let settingsDirty = false;
+const ship0 = () => Object.assign({}, S.shipping, datesSet() ? settings.shipping || {} : {});
 $('shipg').innerHTML = S.governorates.map((g) => '<label>' + esc(g) + '<input type="number" min="0" data-g="' + esc(g) + '"></label>').join('');
 $('v-settings').addEventListener('input', () => { settingsDirty = true; });
 /* ---------- موديلات خلصانة عند المورد ---------- */
-let outModels = [];
 /* ---------- القايمة السودا (أرقام رفضت الاستلام) ---------- */
 let blockedH = [];
 const phCache = {};
@@ -1213,139 +1152,17 @@ async function setBlocked(phone, on) {
   try { await setDoc(doc(db, 'settings', 'blocked'), { h: next, updatedAt: serverTimestamp() }); blockedH = next; toast(on ? '🚫 الرقم اتحط في القايمة السودا: أي طلب جاي منه لازم يتدفع كامل مقدم' : 'الرقم اتشال من القايمة السودا ✓', 5000); render(); }
   catch (e) { toast('ماتحفظش: ' + (e.code || e.message)); }
 }
-function renderStock() {
-  const q = ($('stockQ').value || '').toLowerCase().replace(/\s+/g, '');
-  $('stockOut').innerHTML = outModels.length ? '<b>متقفل دلوقتي:</b> ' + outModels.map((m) => '<span class="chip bad" style="margin:2px">' + esc(m) + ' <a href="#" data-back="' + esc(m) + '">رجّعه ✓</a></span>').join('') : '<span class="chip pr">كل الموديلات متاحة ✓</span>';
-  const all = window.ZINK_MODELS || [];
-  const list = q ? all.filter((m) => m.toLowerCase().replace(/\s+/g, '').includes(q)) : [];
-  $('stockList').innerHTML = q ? (list.slice(0, 30).map((m) => '<label style="display:flex;gap:8px;align-items:center;padding:6px 8px;background:#F5F8F7;border-radius:8px"><input type="checkbox" data-m="' + esc(m) + '"' + (outModels.includes(m) ? ' checked' : '') + '> ' + esc(m) + (outModels.includes(m) ? ' <b style="color:var(--red)">خلصان</b>' : '') + '</label>').join('') || '<small>مفيش موديل بالاسم ده</small>') : '';
-}
-async function saveStock(next) {
-  const prev = outModels; outModels = next; renderStock(); // نحدّث القايمة فورًا عشان الضغطات ورا بعض ماتتلخبطش
-  try { await setDoc(doc(db, 'settings', 'stock'), { out: next, updatedAt: serverTimestamp() }); toast('اتحفظ ✓ الموقع اتحدّث'); }
-  catch (e) { outModels = prev; toast('ماتحفظش: ' + (e.code || e.message)); renderStock(); }
-}
-$('stockQ').addEventListener('input', renderStock);
-$('stockList').addEventListener('change', (e) => { const m = e.target.dataset.m; if (!m) return; saveStock(e.target.checked ? [...new Set([...outModels, m])] : outModels.filter((x) => x !== m)); });
-$('stockOut').addEventListener('click', (e) => { const a = e.target.closest('[data-back]'); if (!a) return; e.preventDefault(); saveStock(outModels.filter((x) => x !== a.dataset.back)); });
 
 function fillSettings() {
   if (settingsDirty) return;
-  const s = settings;
-  bannerImg = s.bannerImg || '';
-  slides = (Array.isArray(s.banners) ? s.banners : []).map((b) => ({ img: b.img || '', link: b.link || '' })).filter((b) => b.img);
-  renderSlides();
-  $('b_kick').value = s.bannerKick || ''; $('b_title').value = s.bannerTitle || ''; $('b_sub').value = s.bannerSub || '';
-  $('b_btn').value = s.bannerBtn || ''; $('b_top').value = s.topbar || ''; $('b_off').checked = !!s.bannerTextOff;
-  $('s_iplink').value = s.instapayLink != null ? s.instapayLink : (S.instapayLink || '');
-  $('s_ip').value = s.instapay || S.instapay; $('s_vf').value = s.vodafone || S.vodafoneCash; $('s_cod').checked = s.codOff !== true;
   const sh = ship0(); [].forEach.call($('shipg').querySelectorAll('input'), (i) => { i.value = sh[i.dataset.g]; });
-  $('s_free').value = settings.freeShipOver != null && settings.freeShipOver !== '' ? settings.freeShipOver : (S.freeShipOver || 0);
-  $('s_rev').value = (Array.isArray(s.reviews) ? s.reviews : []).map((r) => [r.name, r.gov, r.text].join(' | ')).join('\n');
-  const bmap = {}; caseBundles().forEach((b) => { bmap[b.qty] = b.total; });
-  $('bundleg').innerHTML = [2, 3, 4, 5, 6].map((q) => '<label>' + q + ' جرابات بـ<input type="number" min="0" data-q="' + q + '" value="' + (bmap[q] || '') + '"></label>').join('');
-  paintBanner();
 }
-function paintBanner() {
-  $('bpTitle').textContent = $('b_title').value || 'رجّع لبيتك وموبايلك رونقهم';
-  $('bpSub').textContent = $('b_sub').value || 'لوحات حيطة وتابلوهات ديكور وجرابات موبايل بتصميمات خاصة.';
-  if (bannerImg) resolveImg(bannerImg).then((u) => { if (u) $('bpImg').src = u; }); else $('bpImg').src = 'img/hero.png';
-}
-['b_title', 'b_sub'].forEach((id) => $(id).addEventListener('input', paintBanner));
-$('b_file').onchange = async function () {
-  const f = this.files && this.files[0]; this.value = ''; if (!f) return;
-  toast('بيرفع الصورة…', 8000);
-  try { bannerImg = await uploadImage(f, 1400, /png/i.test(f.type)); settingsDirty = true; paintBanner(); toast('الصورة اترفعت. دوس «حفظ كل الإعدادات»'); }
-  catch (err) { toast('ماعرفناش نرفع الصورة'); }
-};
-function renderSlides() {
-  $('slidesBox').innerHTML = slides.length ? slides.map((b, i) => '<div class="slide"><img data-si="' + i + '" alt=""><div><input type="text" data-sl="' + i + '" placeholder="لينك لما حد يدوس (اختياري)" value="' + esc(b.link) + '" dir="ltr"><div class="sbtns"><button type="button" class="btn s" data-mv="' + i + '" data-d="-1">⬆️</button><button type="button" class="btn s" data-mv="' + i + '" data-d="1">⬇️</button><button type="button" class="btn r" data-del="' + i + '">مسح</button></div></div></div>').join('') : '<small>مفيش صور بنر لسه.</small>';
-  [].forEach.call($('slidesBox').querySelectorAll('img[data-si]'), (im) => { resolveImg(slides[+im.dataset.si].img).then((u) => { if (u) im.src = u; }); });
-  $('sl_file').parentElement.hidden = slides.length >= 5;
-}
-$('slidesBox').addEventListener('input', (e) => { const i = e.target.dataset.sl; if (i != null) { slides[+i].link = e.target.value.trim(); settingsDirty = true; } });
-$('slidesBox').addEventListener('click', (e) => {
-  const b = e.target.closest('button'); if (!b) return;
-  if (b.dataset.del != null) { slides.splice(+b.dataset.del, 1); }
-  else if (b.dataset.mv != null) { const i = +b.dataset.mv, j = i + Number(b.dataset.d); if (j < 0 || j >= slides.length) return; const t = slides[i]; slides[i] = slides[j]; slides[j] = t; }
-  settingsDirty = true; renderSlides();
-});
-$('sl_file').onchange = async function () {
-  const f = this.files && this.files[0]; this.value = ''; if (!f) return;
-  toast('بيرفع الصورة…', 8000);
-  try {
-    const dim = await new Promise((ok) => { const im = new Image(); im.onload = () => ok([im.naturalWidth, im.naturalHeight]); im.onerror = () => ok([0, 0]); im.src = URL.createObjectURL(f); });
-    const img = await uploadImage(f, 1400, /png/i.test(f.type));
-    slides.push({ img, link: '' }); settingsDirty = true; renderSlides();
-    const r = dim[1] ? dim[0] / dim[1] : 0;
-    toast(r && Math.abs(r - 1400 / 600) > 0.08 ? '⚠️ الصورة اترفعت بس مقاسها ' + dim[0] + '×' + dim[1] + '، الأحسن 1400×600. دوس «حفظ كل الإعدادات»' : 'الصورة اترفعت. دوس «حفظ كل الإعدادات»', 6000);
-  } catch (err) { toast('ماعرفناش نرفع الصورة'); }
-};
-$('b_url').onclick = () => { const u = askUrl(); if (u) { bannerImg = u; settingsDirty = true; paintBanner(); } };
-$('b_rm').onclick = () => { bannerImg = ''; settingsDirty = true; paintBanner(); };
-/* ===== الخصم على المنتجات ===== */
-const r5 = (x) => Math.max(5, Math.round(x / 5) * 5);
-const baseOf = (v) => (Number(v.was) > Number(v.price) ? Number(v.was) : Number(v.price));
-const isCaseP = (p) => p.category === (S.caseCat || 'جرابات الموبايل');
-const isCustomP = (p) => !!(p.allowUpload || p.allowCustom);
-function curSale(list) {
-  const v = list.map((p) => variantsOf(p)[0]).filter(Boolean);
-  if (!v.length) return 0;
-  const offs = v.map((x) => (Number(x.was) > Number(x.price) ? Math.round((1 - Number(x.price) / Number(x.was)) * 100) : 0));
-  return offs.sort((a, b) => offs.filter((o) => o === b).length - offs.filter((o) => o === a).length)[0];
-}
-function saleEx() {
-  [['d_cases', true], ['d_frames', false]].forEach(([id, c]) => {
-    const p = products.find((x) => isCaseP(x) === c && !isCustomP(x) && x.active !== false); const v = p && variantsOf(p)[0];
-    const pc = Math.max(0, Math.min(90, Math.round(Number($(id).value) || 0)));
-    $(id + 'Ex').textContent = v ? (pc ? 'مثال: ' + p.name + ' هيبقى ' + r5(baseOf(v) * (1 - pc / 100)) + ' ج بدل ' + baseOf(v) + ' ج' : 'مثال: ' + p.name + ' بسعره الأصلي ' + baseOf(v) + ' ج') : '';
-  });
-}
-let saleLoaded = { c: null, f: null };
-function fillSale() {
-  if (document.activeElement === $('d_cases') || document.activeElement === $('d_frames')) return;
-  const act = products.filter((p) => p.active !== false && !isCustomP(p));
-  saleLoaded = { c: curSale(act.filter(isCaseP)), f: curSale(act.filter((p) => !isCaseP(p))) };
-  $('d_cases').value = saleLoaded.c; $('d_frames').value = saleLoaded.f;
-  saleEx();
-}
-['d_cases', 'd_frames'].forEach((id) => $(id).addEventListener('input', saleEx));
-$('d_apply').onclick = async () => {
-  const pc = { c: Math.max(0, Math.min(90, Math.round(Number($('d_cases').value) || 0))), f: Math.max(0, Math.min(90, Math.round(Number($('d_frames').value) || 0))) };
-  const inc = $('d_custom').checked;
-  const doC = pc.c !== saleLoaded.c || inc, doF = pc.f !== saleLoaded.f || inc;
-  if (!doC && !doF) { toast('مفيش تغيير: غيّر النسبة الأول'); return; }
-  const list = products.filter((p) => (inc || !isCustomP(p)) && (isCaseP(p) ? doC : doF));
-  const what = [doC ? 'خصم ' + pc.c + '% على الجرابات' : '', doF ? 'خصم ' + pc.f + '% على البراويز' : ''].filter(Boolean).join(' و');
-  if (!confirm('هيتطبّق ' + what + ' (' + list.length + ' منتج). موافق؟')) return;
-  $('d_apply').disabled = true;
-  try {
-    for (let i = 0; i < list.length; i += 400) {
-      const b = writeBatch(db);
-      list.slice(i, i + 400).forEach((p) => {
-        const d = isCaseP(p) ? pc.c : pc.f;
-        const vs = variantsOf(p).map((v) => { const base = baseOf(v); return d ? { name: v.name || '', price: r5(base * (1 - d / 100)), was: base } : { name: v.name || '', price: base, was: 0 }; });
-        b.update(doc(db, 'products', p.id), { variants: vs, updatedAt: serverTimestamp() });
-      });
-      await b.commit();
-    }
-    toast('الخصم اتطبّق على ' + list.length + ' منتج ✓', 5000);
-  } catch (e) { toast('ماتطبّقش: ' + (e.code || e.message)); }
-  $('d_apply').disabled = false;
-};
-
 $('s_save').onclick = async () => {
-  const shipping = {};
-  [].forEach.call($('shipg').querySelectorAll('input'), (i) => { const n = Math.round(Number(i.value)); if (i.value !== '' && n >= 0) shipping[i.dataset.g] = n; });
-  const data = { banners: slides.filter((b) => b.img).map((b) => ({ img: b.img, link: /^(https:\/\/|[\w-]+\.html)/.test(b.link) ? b.link.slice(0, 300) : '' })), bannerImg: bannerImg || '', bannerKick: $('b_kick').value.trim(), bannerTitle: $('b_title').value.trim(), bannerSub: $('b_sub').value.trim(),
-    bannerBtn: $('b_btn').value.trim(), topbar: $('b_top').value.trim(), bannerTextOff: $('b_off').checked,
-    caseBundles: [].map.call($('bundleg').querySelectorAll('input'), (i) => ({ qty: +i.dataset.q, total: Math.round(+i.value) || 0 })).filter((b) => b.total > 0),
-    freeShipOver: Math.max(0, Math.round(Number($('s_free').value)) || 0),
-    reviews: $('s_rev').value.split('\n').map((l) => l.split('|').map((x) => x.trim())).filter((a) => a.length >= 3 && a[0] && a[2]).map((a) => ({ name: a[0].slice(0, 40), gov: a[1].slice(0, 30), text: a.slice(2).join(' | ').slice(0, 300) })),
-    instapayLink: /^https:\/\/ipn\.eg\/[\w\/-]+$/.test($('s_iplink').value.trim()) ? $('s_iplink').value.trim() : '',
-    instapay: $('s_ip').value.trim(), vodafone: $('s_vf').value.trim(), codOff: !$('s_cod').checked, shipping, updatedAt: serverTimestamp() };
+  const shipping = {}; let bad = false;
+  [].forEach.call($('shipg').querySelectorAll('input'), (i) => { const n = Math.round(Number(i.value)); if (n > 0) shipping[i.dataset.g] = n; else bad = true; });
+  if (bad) return toast('اكتب سعر الشحن لكل المحافظات');
   $('s_save').disabled = true;
-  try { await setDoc(doc(db, 'settings', 'store'), data); settingsDirty = false; toast('الإعدادات اتحفظت ✓'); }
+  try { await setDoc(doc(db, 'settings', 'store'), { shop: 'dates', shipping, codFee: 0, freeShipOver: 0, updatedAt: serverTimestamp() }, { merge: true }); settingsDirty = false; toast('أسعار الشحن اتحفظت ✓'); }
   catch (e) { toast('ماتحفظش: ' + e.code); }
   $('s_save').disabled = false;
 };
