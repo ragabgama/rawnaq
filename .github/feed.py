@@ -90,6 +90,7 @@ def imgurl(i):
 
 rows = []
 for p in dates:
+    if p['id'] == 'tamr-700': continue  # إضافة على الطلب بس
     imgs = [u for u in map(imgurl, p.get('images') or []) if u]
     vs = [v for v in (p.get('variants') or []) if (v.get('price') or 0) > 0]
     if p.get('active') is False or not imgs or not vs: continue
@@ -120,7 +121,7 @@ print(len(products), 'products,', len(rows), 'in feed,', len(refs), 'media')
 # ---------- خريطة الموقع لجوجل ----------
 import datetime
 today = datetime.date.today().isoformat()
-urls = [SITE, SITE + 'tamr-3k.html', SITE + 'tamr-700.html', SITE + 'shipping.html', SITE + 'contact.html']
+urls = [SITE, SITE + 'tamr-carton.html', SITE + 'tamr-3k.html', SITE + 'shipping.html', SITE + 'contact.html']
 with open('sitemap.xml', 'w', encoding='utf-8') as f:
     f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n')
     for u in urls: f.write('<url><loc>%s</loc><lastmod>%s</lastmod></url>\n' % (u.replace('&', '&amp;'), today))
