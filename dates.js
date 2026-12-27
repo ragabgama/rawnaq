@@ -31,9 +31,9 @@
   // كروت المنتجات: كل كارت بيفتح صفحة المنتج
   function paintCards() {
     var only = $('cards').dataset.only, keep = location.search;
-    $('cards').innerHTML = prods.filter(function (p) { return !only || p.id === only; }).map(function (p) {
+    $('cards').innerHTML = prods.filter(function (p) { return !p.addon && (!only || p.id === only); }).map(function (p) {
       var v = single(p.id) || p.variants[0];
-      return '<a class="prod card" href="' + esc(p.id) + '.html' + esc(keep) + '"><div class="ph">' + pic(p) + '</div><div class="bd"><h3>' + esc(p.name) + '</h3><p class="sh">' + esc(p.short || '') + '</p><div class="fr"><strong>' + fmt(v.price) + '</strong> ج للعلبة</div><span class="cta sm">شوف العروض</span></div></a>';
+      return '<a class="prod card" href="' + esc(p.id) + '.html' + esc(keep) + '"><div class="ph">' + pic(p) + '</div><div class="bd"><h3>' + esc(p.name) + '</h3><p class="sh">' + esc(p.short || '') + '</p><div class="fr">' + (v.was > v.price ? '<del>' + fmt(v.was) + '</del> ' : '') + '<strong>' + fmt(v.price) + '</strong> ج ' + (p.unit ? 'لل' + esc(p.unit) : 'للعلبة') + (v.free ? ' <span class="free">والشحن مجاني</span>' : '') + '</div><span class="cta sm">شوف العروض</span></div></a>';
     }).join('');
   }
   function paintOffers() {
@@ -41,7 +41,8 @@
     $('pT').textContent = p.name;
     $('offersBox').innerHTML = p.variants.map(function (v) {
       var q = qtyOf(v), on = v.name === pick().v.name, sub = [];
-      if (q > 1) sub.push('العلبة بـ' + fmt(v.price / q) + ' ج');
+      if (p.boxes) sub.push(p.boxes * q + ' علبة · العلبة بـ' + fmt(v.price / q / p.boxes) + ' ج');
+      else if (q > 1) sub.push('العلبة بـ' + fmt(v.price / q) + ' ج');
       sub.push(v.free ? '<span class="free">شحن مجاني</span>' : 'غير الشحن');
       return '<button type="button" class="of' + (on ? ' on' : '') + '" aria-pressed="' + on + '" data-v="' + esc(v.name) + '"><b>' + esc(v.name) + '</b><small>' + sub.join(' · ') + '</small><span class="p">' + (v.was > v.price ? '<del>' + fmt(v.was) + ' ج</del>' : '') + '<strong>' + fmt(v.price) + '</strong> ج</span></button>';
     }).join('');
@@ -71,7 +72,7 @@
   }
   function paint() {
     if ($('ship')) $('ship').innerHTML = S.governorates.map(function (g) { return '<div><span>' + esc(g) + '</span><b>' + fmt(ship[g]) + ' ج</b></div>'; }).join('');
-    [].forEach.call(document.querySelectorAll('[data-p]'), function (e) { var v = single(e.dataset.p); if (v) e.textContent = fmt(v.price); });
+    [].forEach.call(document.querySelectorAll('[data-p]'), function (e) { var v = single(e.dataset.p); if (v) e.textContent = fmt(e.classList.contains('prw') ? v.was || v.price : v.price); });
     if ($('cards')) paintCards();
     if (PID) { paintOffers(); paintGov(); paintSum(); }
   }

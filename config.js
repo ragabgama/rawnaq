@@ -28,6 +28,10 @@ window.STORE = {
 
   // المنتجات والعروض. free: true = الشحن مجاني على العرض ده
   products: [
+    { id: 'tamr-carton', name: 'كرتونة الواحي 15 علبة', short: 'حوالي 10 كيلو ونص تمر سيوي · والشحن علينا', image: 'img/box-carton', unitKg: 10.5, boxes: 15, unit: 'كرتونة',
+      variants: [
+        { name: 'كرتونة واحدة', qty: 1, price: 1249, was: 1500, free: true }
+      ] },
     { id: 'tamr-3k', name: 'علبة الواحي 3 كيلو', short: 'تمر سيوي · حجم البيت والعزومات', image: 'img/box-3k', unitKg: 3,
       variants: [
         { name: 'علبة واحدة', qty: 1, price: 450, was: 0 },
@@ -35,12 +39,9 @@ window.STORE = {
         { name: '3 علب', qty: 3, price: 999, was: 1350 },
         { name: '4 علب', qty: 4, price: 1299, was: 1800, free: true }
       ] },
-    { id: 'tamr-700', name: 'علبة الواحي 700 جرام', short: 'تمر سيوي · حجم خفيف وهدية حلوة', image: 'img/box-700', unitKg: 0.7,
-      variants: [
-        { name: 'علبة واحدة', qty: 1, price: 99, was: 0 },
-        { name: '5 علب', qty: 5, price: 449, was: 495 },
-        { name: '10 علب', qty: 10, price: 849, was: 990 }
-      ] }
+    // إضافة خفيفة على طلب الـ3 كيلو بس (مش بتظهر كمنتج لوحدها)
+    { id: 'tamr-700', name: 'علبة الواحي 700 جرام', short: 'تتزوّد على طلب الـ3 كيلو', image: 'img/box-700', unitKg: 0.7, addon: true,
+      variants: [ { name: 'علبة واحدة', qty: 1, price: 99, was: 0 } ] }
   ],
 
   // الشحن على العميل: أسعار بوسطة المعلنة على موقعها (26 ديسمبر 2026، من غير ضريبة القيمة المضافة)

@@ -220,7 +220,7 @@ body{background:var(--pg);font-family:'Cairo',system-ui,-apple-system,"Segoe UI"
  .wrap{max-width:1180px;padding:20px 24px 40px}
 }
 </style>
-<script src="config.js?v=32"></script>
+<script src="config.js?v=33"></script>
 </head>
 <body>
 <div class="top"><div class="in"><b>لوحة تحكم رونق</b><span id="topActs" hidden><small id="who" style="opacity:.8"></small> <a id="openSite" href="./" target="_blank" rel="noopener">فتح الموقع</a> <button id="logout">خروج</button></span></div></div>
@@ -914,7 +914,7 @@ function renderProducts() {
   $('pscope').children[0].textContent = '🌴 تمور الواحي (' + nT + ')';
   $('pscope').children[1].textContent = '🛒 متجر العربيات (' + nD + ')';
   const list = products.filter((p) => (pscope === 'drop' ? isDropP(p) : p.category === S.datesCat));
-  if (!list.length) { el.innerHTML = '<div class="empty" style="grid-column:1/-1">لسه مفيش منتجات هنا.' + (pscope === 'drop' ? '' : '<br><button type="button" class="btn p" id="seedDates" style="margin-top:10px">حط علبتين الواحي بأسعارهم</button>') + '</div>'; return; }
+  if (!list.length) { el.innerHTML = '<div class="empty" style="grid-column:1/-1">لسه مفيش منتجات هنا.' + (pscope === 'drop' ? '' : '<br><button type="button" class="btn p" id="seedDates" style="margin-top:10px">حط منتجات التمر بأسعارها</button>') + '</div>'; return; }
   el.innerHTML = list.map((p) => { const d = isDropP(p), on = d ? p.shopOn === true : p.active !== false; return '<div class="pcard" data-id="' + esc(p.id) + '">' +
     '<div class="ph"><img data-src="' + esc((p.images || [])[0] || '') + '" alt=""></div>' +
     '<div class="bd"><div class="nm">' + esc(p.name) + '</div>' +
@@ -928,15 +928,15 @@ function renderProducts() {
   [].forEach.call(el.querySelectorAll('img[data-src]'), (im) => { if (im.dataset.src) setImg(im, im.dataset.src); });
 }
 $('plist').addEventListener('click', async (e) => {
-  // أول مرة بس: بيسجل العلبتين بالأسعار اللي في config.js
+  // أول مرة بس: بيسجل المنتجات بالأسعار اللي في config.js
   if (e.target.id === 'seedDates') {
-    const unit = { 'tamr-3k': 185, 'tamr-700': 42 }, b = writeBatch(db);
+    const unit = { 'tamr-3k': 185, 'tamr-700': 42, 'tamr-carton': 650 }, b = writeBatch(db);
     S.products.forEach((p, i) => {
       b.set(doc(db, 'products', p.id), { name: p.name, category: S.datesCat, sub: '', short: p.short, description: '', images: [p.image + '.jpg'], video: '', variantLabel: 'العرض',
         variants: p.variants.map((v) => Object.assign({ name: v.name, price: v.price, was: v.was }, v.free ? { free: true } : {})), choiceLabel: '', choices: [], allowUpload: false, maxUploads: 1, allowCustom: false, customFee: 0, customHint: '', supplierUrl: '', sku: p.id, active: true, order: i + 1, updatedAt: serverTimestamp() });
       const v = {}; p.variants.forEach((x) => { v[x.name] = x.qty * unit[p.id]; }); b.set(doc(db, 'costs', p.id), { v });
     });
-    try { await b.commit(); toast('العلبتين اتسجلوا ✓'); } catch (er) { toast('ماتحفظش: ' + er.code); }
+    try { await b.commit(); toast('المنتجات اتسجلت ✓'); } catch (er) { toast('ماتحفظش: ' + er.code); }
     return;
   }
   const a = e.target.closest('[data-a]'); if (!a) return;

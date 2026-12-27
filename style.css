@@ -27,10 +27,12 @@ header nav a:hover{color:var(--gold)}
 .hero .shade{position:absolute;inset:0;background:linear-gradient(270deg,rgba(8,38,43,.86) 0,rgba(8,38,43,.62) 32%,rgba(8,38,43,0) 56%)}
 .hero .tx{position:absolute;inset:0;display:flex;align-items:center}
 .hero .tx>.wrap{width:100%}
-.hero .in{max-width:440px}
-.hero h1{font-size:clamp(30px,4.4vw,56px);font-weight:700}
+.hero .in{max-width:min(27vw,330px)}
+.hero h1{font-size:clamp(26px,3.5vw,50px);font-weight:700}
 .hero p{font-size:clamp(15px,1.5vw,19px);margin:12px 0 22px;color:#F6EBDC}
 .hero .pr{color:var(--gold);font-weight:700}
+.hero .hp1{font-size:clamp(18px,1.9vw,24px);margin:12px 0 0}.hero .hp1 .pr{font-size:1.7em;font-variant-numeric:tabular-nums}.hero .hp1 del{color:#CFE0DE}.hero .hp1 b{display:block}.hero .hp1+p{margin-top:6px}
+.fr del{color:#75675C;font-size:.85em}
 /* المميزات */
 .feat{background:#fff;border-bottom:1px solid var(--ln)}
 .feat .wrap{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;padding-top:18px;padding-bottom:18px}
